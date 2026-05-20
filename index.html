@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auto Clean Abbeville – Lavage & Esthétique Automobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #0a1628;
+    --secondary: #1a3560;
+    --accent: #e63027;
+    --accent2: #f4a31a;
+    --light: #f5f7fa;
+    --text: #1a1a2e;
+    --muted: #6b7a99;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e0e6f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--white);}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,22,40,0.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--accent);}
+  .nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:68px;}
+  .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .nav-logo .logo-icon{width:42px;height:42px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+  .nav-logo span{color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;letter-spacing:1px;}
+  .nav-logo span em{color:var(--accent);font-style:normal;}
+  .nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+  .nav-links a{color:rgba(255,255,255,0.85);text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.5px;transition:.2s;text-transform:uppercase;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{background:var(--accent);color:var(--white)!important;padding:.5rem 1.2rem;border-radius:6px;transition:.2s!important;}
+  .nav-cta:hover{background:#c0201a!important;color:var(--white)!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+  .hamburger span{width:25px;height:2px;background:white;border-radius:2px;transition:.3s;}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 60%,#0d2a50 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:68px;}
+  .hero-bg{position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:30px 30px;}
+  .hero-glow{position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(230,48,39,.25) 0%,transparent 70%);pointer-events:none;}
+  .hero-inner{max-width:1200px;margin:auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(230,48,39,.15);border:1px solid rgba(230,48,39,.4);color:var(--accent);padding:.35rem 1rem;border-radius:50px;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;}
+  .hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:var(--white);line-height:1.0;margin-bottom:1.5rem;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{color:rgba(255,255,255,.75);font-size:1.15rem;line-height:1.7;margin-bottom:2.5rem;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--accent);color:white;padding:.85rem 2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;transition:.2s;display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;}
+  .btn-primary:hover{background:#c0201a;transform:translateY(-2px);box-shadow:0 8px 25px rgba(230,48,39,.4);}
+  .btn-outline{background:transparent;color:white;padding:.85rem 2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;transition:.2s;border:2px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;gap:.5rem;}
+  .btn-outline:hover{border-color:white;background:rgba(255,255,255,.1);}
+  .hero-visual{display:flex;flex-direction:column;gap:1rem;}
+  .stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);}
+  .stat-card .num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;color:var(--accent);line-height:1;}
+  .stat-card .lab{color:rgba(255,255,255,.65);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:.3rem;}
+  .hero-address{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+  .hero-address .icon{font-size:1.5rem;}
+  .hero-address p{color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.5;}
+  .hero-address strong{color:var(--white);display:block;}
+
+  /* SECTION COMMONS */
+  section{padding:90px 2rem;}
+  .container{max-width:1200px;margin:auto;}
+  .section-label{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;}
+  .section-label::before{content:'';width:24px;height:2px;background:var(--accent);}
+  h2.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--primary);line-height:1.1;margin-bottom:1rem;}
+  .section-sub{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:600px;}
+
+  /* ABOUT */
+  .about{background:var(--light);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+  .about-img{background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+  .about-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(transparent,rgba(230,48,39,.3));}
+  .about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+  .about-feat{display:flex;align-items:flex-start;gap:.8rem;padding:1rem;background:white;border-radius:10px;border:1px solid var(--border);}
+  .about-feat .fi{font-size:1.3rem;margin-top:.1rem;}
+  .about-feat strong{display:block;font-weight:700;font-size:.9rem;color:var(--primary);}
+  .about-feat span{font-size:.85rem;color:var(--muted);}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+  .service-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:.3s;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:.3s;transform-origin:left;}
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(10,22,40,.1);border-color:transparent;}
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(230,48,39,.1),rgba(244,163,26,.1));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem;}
+  .service-card h3{font-weight:800;font-size:1.1rem;color:var(--primary);margin-bottom:.6rem;}
+  .service-card p{color:var(--muted);font-size:.9rem;line-height:1.6;}
+  .service-card .tag{display:inline-block;margin-top:1rem;padding:.3rem .8rem;background:rgba(230,48,39,.08);color:var(--accent);border-radius:20px;font-size:.75rem;font-weight:700;}
+
+  /* CALENDAR */
+  .calendar-section{background:var(--primary);color:white;padding:90px 2rem;}
+  .calendar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .calendar-intro .section-label{color:var(--accent2);}
+  .calendar-intro .section-title{color:white;}
+  .calendar-intro .section-sub{color:rgba(255,255,255,.65);}
+  .cal-legend{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem;}
+  .cal-leg-item{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:rgba(255,255,255,.75);}
+  .cal-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+  .cal-widget{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;}
+  .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+  .cal-header h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;}
+  .cal-nav{background:rgba(255,255,255,.1);border:none;color:white;width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1rem;transition:.2s;}
+  .cal-nav:hover{background:var(--accent);}
+  .cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:.5rem;}
+  .cal-days-header span{color:rgba(255,255,255,.4);font-size:.75rem;font-weight:700;text-transform:uppercase;padding:.4rem;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cal-day{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;border:1px solid transparent;}
+  .cal-day.empty{cursor:default;}
+  .cal-day.available{background:rgba(34,197,94,.15);color:#4ade80;border-color:rgba(34,197,94,.3);}
+  .cal-day.available:hover{background:rgba(34,197,94,.3);}
+  .cal-day.unavailable{background:rgba(230,48,39,.15);color:#f87171;border-color:rgba(230,48,39,.3);}
+  .cal-day.rdv{background:rgba(244,163,26,.15);color:#fbbf24;border-color:rgba(244,163,26,.3);}
+  .cal-day.other{color:rgba(255,255,255,.2);cursor:default;}
+  .cal-day.today{border-color:white!important;font-weight:900;}
+  .cal-cta{margin-top:1.5rem;text-align:center;}
+  .edit-mode-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:.4rem 1rem;border-radius:6px;cursor:pointer;font-size:.8rem;font-family:'Barlow',sans-serif;transition:.2s;margin-top:1rem;display:block;width:100%;}
+  .edit-mode-btn:hover{background:rgba(255,255,255,.15);}
+
+  /* CONTACT */
+  .contact{background:var(--light);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:3.5rem;}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-block{background:white;border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;}
+  .contact-block .ci{width:44px;height:44px;background:rgba(230,48,39,.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+  .contact-block h4{font-weight:700;color:var(--primary);margin-bottom:.3rem;}
+  .contact-block p,.contact-block a{color:var(--muted);font-size:.9rem;line-height:1.6;text-decoration:none;}
+  .contact-block a:hover{color:var(--accent);}
+  .contact-form{background:white;border:1px solid var(--border);border-radius:20px;padding:2.5rem;}
+  .contact-form h3{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:900;color:var(--primary);margin-bottom:.4rem;}
+  .contact-form p.sub{color:var(--muted);font-size:.9rem;margin-bottom:2rem;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .form-group{margin-bottom:1.2rem;}
+  .form-group label{display:block;font-weight:700;font-size:.85rem;color:var(--primary);margin-bottom:.4rem;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;font-size:.95rem;color:var(--text);background:var(--light);transition:.2s;outline:none;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);background:white;}
+  .form-group textarea{height:120px;resize:vertical;}
+  .form-submit{width:100%;padding:1rem;background:var(--accent);color:white;border:none;border-radius:8px;font-family:'Barlow',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:.2s;letter-spacing:.5px;}
+  .form-submit:hover{background:#c0201a;transform:translateY(-2px);}
+  .form-msg{padding:1rem;border-radius:8px;margin-top:1rem;font-weight:600;font-size:.9rem;display:none;}
+  .form-msg.success{background:rgba(34,197,94,.1);color:#16a34a;border:1px solid rgba(34,197,94,.3);}
+
+  /* FOOTER */
+  footer{background:var(--primary);color:rgba(255,255,255,.6);padding:3rem 2rem 1.5rem;}
+  .footer-inner{max-width:1200px;margin:auto;}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.08);}
+  .footer-brand p{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.7;margin-top:1rem;}
+  .footer-col h5{color:white;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:.5rem;}
+  .footer-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.9rem;transition:.2s;}
+  .footer-col ul li a:hover{color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.82rem;}
+  .footer-bottom a{color:rgba(255,255,255,.4);text-decoration:none;}
+  .footer-bottom a:hover{color:var(--accent);}
+
+  /* EDITOR */
+  #editor-btn{position:fixed;bottom:2rem;right:2rem;background:var(--primary);color:white;border:2px solid var(--accent);border-radius:50px;padding:.7rem 1.3rem;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:700;font-size:.85rem;z-index:9998;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:.2s;}
+  #editor-btn:hover{background:var(--accent);transform:translateY(-2px);}
+  #editor-panel{position:fixed;right:-420px;top:0;bottom:0;width:400px;background:white;box-shadow:-10px 0 40px rgba(0,0,0,.15);z-index:9999;transition:.3s ease;display:flex;flex-direction:column;overflow:hidden;}
+  #editor-panel.open{right:0;}
+  .ep-header{background:var(--primary);color:white;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .ep-header h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;}
+  .ep-close{background:rgba(255,255,255,.15);border:none;color:white;width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:1.1rem;}
+  .ep-tabs{display:flex;border-bottom:1px solid #eee;flex-shrink:0;}
+  .ep-tab{flex:1;padding:.8rem;border:none;background:transparent;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:600;font-size:.82rem;color:#888;border-bottom:2px solid transparent;transition:.2s;}
+  .ep-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .ep-body{flex:1;overflow-y:auto;padding:1.5rem;}
+  .ep-section{margin-bottom:1.5rem;}
+  .ep-section label{display:block;font-weight:700;font-size:.8rem;color:var(--primary);margin-bottom:.4rem;}
+  .ep-section input[type=text],.ep-section textarea{width:100%;padding:.6rem .8rem;border:1.5px solid #ddd;border-radius:6px;font-family:'Barlow',sans-serif;font-size:.85rem;outline:none;}
+  .ep-section input[type=text]:focus,.ep-section textarea:focus{border-color:var(--accent);}
+  .ep-section textarea{height:80px;resize:vertical;}
+  .ep-section input[type=color]{width:50px;height:36px;border:1.5px solid #ddd;border-radius:6px;padding:2px;cursor:pointer;}
+  .ep-color-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;}
+  .ep-color-row span{font-size:.85rem;color:#555;flex:1;}
+  .ep-footer{padding:1.2rem 1.5rem;border-top:1px solid #eee;flex-shrink:0;}
+  .ep-dl{width:100%;padding:.85rem;background:var(--accent);color:white;border:none;border-radius:8px;font-family:'Barlow',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s;}
+  .ep-dl:hover{background:#c0201a;}
+
+  @media(max-width:900px){
+    .hero-inner,.about-grid,.calendar-wrap,.contact-grid,.footer-top{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .hero-visual{display:none;}
+    .hamburger{display:flex;}
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(10,22,40,.98);flex-direction:column;padding:2rem;gap:1rem;border-bottom:2px solid var(--accent);}
+    .nav-links.open{display:flex;}
+    .form-row{grid-template-columns:1fr;}
+    #editor-panel{width:100%;right:-100%;}
+  }
+  @media(max-width:600px){
+    .services-grid{grid-template-columns:1fr;}
+    .about-features{grid-template-columns:1fr;}
+    .stat-cards{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="logo-icon">🚗</div>
+      <span data-editable="brand-name">AUTO<em>CLEAN</em></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rdv">Disponibilités</a></li>
+      <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⭐ Spécialiste esthétique automobile</div>
+      <h1 data-editable="hero-title">Votre véhicule<br/>mérite le<br/><span>meilleur.</span></h1>
+      <p data-editable="hero-subtitle">Lavage, nettoyage intérieur & extérieur, polish, traitement cuir… Professionnels du détailing automobile à Abbeville depuis des années.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">📞 Prendre rendez-vous</a>
+        <a href="#services" class="btn-outline">Nos prestations →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="num">100%</div><div class="lab">Satisfaction client</div></div>
+        <div class="stat-card"><div class="num">Pro</div><div class="lab">Techniciens certifiés</div></div>
+        <div class="stat-card"><div class="num">🌿</div><div class="lab">Produits éco-responsables</div></div>
+        <div class="stat-card"><div class="num">★★★★★</div><div class="lab">Note clients</div></div>
+      </div>
+      <div class="hero-address">
+        <div class="icon">📍</div>
+        <p><strong data-editable="address">19 Rue du Moulin Quignon, 80100 Abbeville</strong>Du lundi au samedi · Sur rendez-vous</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">🚘</div>
+      <div>
+        <div class="section-label">À propos</div>
+        <h2 class="section-title" data-editable="about-title">L'excellence du nettoyage automobile à Abbeville</h2>
+        <p class="section-sub" data-editable="about-text">Auto Clean Abbeville est votre spécialiste en lavage et esthétique automobile. Notre équipe de techniciens expérimentés prend soin de votre véhicule avec des produits de qualité professionnelle, respectueux de l'environnement. De la simple mise en propreté au traitement complet, nous redonnons à votre voiture toute sa splendeur.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="fi">🌿</div><div><strong>Éco-responsable</strong><span>Produits respectueux de l'environnement</span></div></div>
+          <div class="about-feat"><div class="fi">🔧</div><div><strong>Équipe Pro</strong><span>Techniciens formés & expérimentés</span></div></div>
+          <div class="about-feat"><div class="fi">⚡</div><div><strong>Efficacité</strong><span>Résultats rapides et durables</span></div></div>
+          <div class="about-feat"><div class="fi">🛡️</div><div><strong>Garantie</strong><span>Satisfaction assurée à chaque passage</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">Nos prestations</div>
+    <h2 class="section-title">Des services complets<br/>pour votre véhicule</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🚿</div>
+        <h3>Lavage Extérieur</h3>
+        <p>Lavage carrosserie, nettoyage des jantes, vitres et passages de roue. Finition irréprochable à la main ou en automatique.</p>
+        <span class="tag">Formule de base</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧹</div>
+        <h3>Nettoyage Intérieur</h3>
+        <p>Aspiration complète, nettoyage tableau de bord, plastiques, vitres intérieures, tapis et moquettes.</p>
+        <span class="tag">Formule intérieur</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💎</div>
+        <h3>Shampooing & Désinfection</h3>
+        <p>Shampoing des sièges, moquettes, tapis et plafond. Élimination des odeurs, traitement désinfectant.</p>
+        <span class="tag">Formule confort</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Polish & Lustrage</h3>
+        <p>Polish de carrosserie, lustrage et ponçage mécanique. Efface micro-rayures et redonne de l'éclat à la peinture.</p>
+        <span class="tag">Esthétique</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>Traitement & Protection</h3>
+        <p>Pose de cire de protection, traitement longue durée, rénovation des plastiques et entretien des cuirs.</p>
+        <span class="tag">Protection longue durée</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Nettoyage Complet</h3>
+        <p>Formule tout-en-un : démontage des éléments pour nettoyage en profondeur, vitrages, carrosserie, intérieur.</p>
+        <span class="tag">Formule prestige</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="calendar-section" id="rdv">
+  <div class="container">
+    <div class="calendar-wrap">
+      <div class="calendar-intro">
+        <div class="section-label">Disponibilités</div>
+        <h2 class="section-title">Réservez votre créneau</h2>
+        <p class="section-sub">Consultez nos disponibilités et contactez-nous pour confirmer votre rendez-vous. Mise à jour régulière du calendrier.</p>
+        <div class="cal-legend">
+          <div class="cal-leg-item"><div class="cal-dot" style="background:#4ade80"></div>Disponible – Prenez rendez-vous</div>
+          <div class="cal-leg-item"><div class="cal-dot" style="background:#f87171"></div>Indisponible – Journée complète</div>
+          <div class="cal-leg-item"><div class="cal-dot" style="background:#fbbf24"></div>Sur rendez-vous uniquement</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-flex;">📅 Demander un RDV</a>
+      </div>
+      <div>
+        <div class="cal-widget">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="prevMonth()">‹</button>
+            <h3 id="cal-month-label"></h3>
+            <button class="cal-nav" onclick="nextMonth()">›</button>
+          </div>
+          <div class="cal-days-header">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-cta">
+            <button class="edit-mode-btn" id="cal-edit-btn" onclick="toggleCalEdit()">🔒 Mode édition désactivé</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Parlons de votre véhicule</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="ci">📍</div>
+          <div><h4>Adresse</h4><p data-editable="contact-address">19 Rue du Moulin Quignon<br/>80100 Abbeville</p></div>
+        </div>
+        <div class="contact-block">
+          <div class="ci">📞</div>
+          <div><h4>Téléphone</h4><a href="tel:+33XXXXXXXXX" data-editable="contact-phone">[Insérer votre numéro]</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="ci">📧</div>
+          <div><h4>Email</h4><a href="mailto:contact@autoclean-abbeville.fr" data-editable="contact-email">[Insérer votre email]</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="ci">🕐</div>
+          <div><h4>Horaires</h4><p data-editable="contact-hours">Lundi – Vendredi : 8h00 – 18h00<br/>Samedi : 9h00 – 17h00<br/>Dimanche : Fermé</p></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Envoyer un message</h3>
+        <p class="sub">Réponse rapide sous 24h. Devis gratuit sur demande.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" id="f-name" placeholder="Votre nom" required/>
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" id="f-phone" placeholder="06 XX XX XX XX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="f-email" placeholder="votre@email.fr" required/>
+        </div>
+        <div class="form-group">
+          <label>Prestation souhaitée</label>
+          <select id="f-service">
+            <option value="">-- Choisir une prestation --</option>
+            <option>Lavage extérieur</option>
+            <option>Nettoyage intérieur</option>
+            <option>Shampooing & Désinfection</option>
+            <option>Polish & Lustrage</option>
+            <option>Traitement & Protection</option>
+            <option>Nettoyage complet</option>
+            <option>Autre / Devis personnalisé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message *</label>
+          <textarea id="f-msg" placeholder="Décrivez votre besoin, le type de véhicule, la date souhaitée…" required></textarea>
+        </div>
+        <button class="form-submit" onclick="sendForm()">✉️ Envoyer le message</button>
+        <div class="form-msg" id="form-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#" style="margin-bottom:.5rem;">
+          <div class="logo-icon" style="width:36px;height:36px;font-size:1.1rem;">🚗</div>
+          <span style="color:white;font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;">AUTO<em style="color:var(--accent);font-style:normal;">CLEAN</em></span>
+        </a>
+        <p>Spécialiste du lavage et de l'esthétique automobile à Abbeville. Votre véhicule entre de bonnes mains.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Lavage extérieur</a></li>
+          <li><a href="#services">Nettoyage intérieur</a></li>
+          <li><a href="#services">Polish & Lustrage</a></li>
+          <li><a href="#services">Traitement cuir</a></li>
+          <li><a href="#services">Formule complète</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Informations</h5>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#rdv">Disponibilités</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="https://www.facebook.com/autoclean.abbeville" target="_blank">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Auto Clean Abbeville. Tous droits réservés.</span>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<!-- EDITOR BUTTON -->
+<button id="editor-btn" onclick="toggleEditor()">🛠️ Modifier le site</button>
+
+<!-- EDITOR PANEL -->
+<div id="editor-panel">
+  <div class="ep-header">
+    <h3>🛠️ Éditeur du site</h3>
+    <button class="ep-close" onclick="toggleEditor()">✕</button>
+  </div>
+  <div class="ep-tabs">
+    <button class="ep-tab active" onclick="showTab('textes',this)">✏️ Textes</button>
+    <button class="ep-tab" onclick="showTab('couleurs',this)">🎨 Couleurs</button>
+    <button class="ep-tab" onclick="showTab('cal',this)">📅 Calendrier</button>
+  </div>
+  <div class="ep-body" id="ep-textes">
+    <!-- generated dynamically -->
+  </div>
+  <div class="ep-body" id="ep-couleurs" style="display:none">
+    <div class="ep-color-row"><span>Couleur principale (fond nav)</span><input type="color" value="#0a1628" oninput="setCSSVar('--primary',this.value)"/></div>
+    <div class="ep-color-row"><span>Couleur secondaire</span><input type="color" value="#1a3560" oninput="setCSSVar('--secondary',this.value)"/></div>
+    <div class="ep-color-row"><span>Couleur accent (rouge)</span><input type="color" value="#e63027" oninput="setCSSVar('--accent',this.value)"/></div>
+    <div class="ep-color-row"><span>Couleur accent 2 (or)</span><input type="color" value="#f4a31a" oninput="setCSSVar('--accent2',this.value)"/></div>
+    <div class="ep-color-row"><span>Couleur texte</span><input type="color" value="#1a1a2e" oninput="setCSSVar('--text',this.value)"/></div>
+  </div>
+  <div class="ep-body" id="ep-cal" style="display:none">
+    <p style="color:#666;font-size:.85rem;margin-bottom:1rem;">Activez d'abord le mode édition dans le calendrier ci-dessous, puis cliquez sur les jours pour changer leur statut.</p>
+    <div style="background:#f5f7fa;border-radius:10px;padding:1rem;font-size:.85rem;color:#555;">
+      <strong>Légende :</strong><br/>
+      1 clic = Disponible 🟢<br/>
+      2 clics = Indisponible 🔴<br/>
+      3 clics = Sur RDV 🟡<br/>
+      4 clics = Normal
+    </div>
+  </div>
+  <div class="ep-footer">
+    <button class="ep-dl" onclick="downloadSite()">💾 Télécharger mon site</button>
+  </div>
+</div>
+
+<script>
+// === CALENDAR ===
+let calDate = new Date();
+let calEditMode = false;
+const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+let availability = JSON.parse(localStorage.getItem('ac-cal')||'{}');
+
+function saveAvailability(){localStorage.setItem('ac-cal',JSON.stringify(availability));}
+
+function renderCal(){
+  const y=calDate.getFullYear(), m=calDate.getMonth();
+  document.getElementById('cal-month-label').textContent=months[m]+' '+y;
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const offset=(first===0)?6:first-1;
+  for(let i=0;i<offset;i++){const d=document.createElement('div');d.className='cal-day empty';grid.appendChild(d);}
+  const today=new Date();
+  for(let d=1;d<=days;d++){
+    const div=document.createElement('div');
+    const key=`${y}-${m+1}-${d}`;
+    const state=availability[key]||'none';
+    let cls='cal-day';
+    if(state==='available') cls+=' available';
+    else if(state==='unavailable') cls+=' unavailable';
+    else if(state==='rdv') cls+=' rdv';
+    if(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d) cls+=' today';
+    div.className=cls; div.textContent=d;
+    div.onclick=()=>{if(calEditMode)cycleDay(key);};
+    grid.appendChild(div);
+  }
+}
+
+function cycleDay(key){
+  const states=['none','available','unavailable','rdv'];
+  const cur=availability[key]||'none';
+  const next=states[(states.indexOf(cur)+1)%states.length];
+  if(next==='none') delete availability[key]; else availability[key]=next;
+  saveAvailability(); renderCal();
+}
+
+function prevMonth(){calDate.setMonth(calDate.getMonth()-1);renderCal();}
+function nextMonth(){calDate.setMonth(calDate.getMonth()+1);renderCal();}
+function toggleCalEdit(){
+  calEditMode=!calEditMode;
+  document.getElementById('cal-edit-btn').textContent=calEditMode?'🔓 Mode édition activé – cliquez sur les jours':'🔒 Mode édition désactivé';
+}
+renderCal();
+
+// === FORM ===
+function sendForm(){
+  const n=document.getElementById('f-name').value.trim();
+  const e=document.getElementById('f-email').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!n||!e||!msg){alert('Merci de remplir les champs obligatoires (*).');return;}
+  const s=document.getElementById('f-service').value;
+  const p=document.getElementById('f-phone').value;
+  const subject=encodeURIComponent('Demande de prestation Auto Clean Abbeville'+(s?' – '+s:''));
+  const body=encodeURIComponent(`Nom: ${n}\nEmail: ${e}\nTéléphone: ${p||'Non renseigné'}\nPrestation: ${s||'Non précisée'}\n\nMessage:\n${msg}`);
+  const email=document.querySelector('[data-editable="contact-email"]').textContent;
+  window.location.href=`mailto:${email}?subject=${subject}&body=${body}`;
+  const m=document.getElementById('form-msg');
+  m.className='form-msg success'; m.style.display='block';
+  m.textContent='✅ Votre client de messagerie va s\'ouvrir. Merci pour votre message !';
+}
+
+// === EDITOR ===
+function toggleEditor(){
+  document.getElementById('editor-panel').classList.toggle('open');
+  buildTextEditor();
+}
+
+function showTab(tab,btn){
+  document.querySelectorAll('.ep-body').forEach(b=>b.style.display='none');
+  document.querySelectorAll('.ep-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ep-'+tab).style.display='block';
+  btn.classList.add('active');
+  if(tab==='textes') buildTextEditor();
+}
+
+function buildTextEditor(){
+  const container=document.getElementById('ep-textes');
+  container.innerHTML='';
+  document.querySelectorAll('[data-editable]').forEach(el=>{
+    const key=el.getAttribute('data-editable');
+    const sec=document.createElement('div'); sec.className='ep-section';
+    const lbl=document.createElement('label');
+    lbl.textContent=key.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+    sec.appendChild(lbl);
+    const isMulti=el.innerHTML.includes('<br')||el.textContent.length>60;
+    if(isMulti){
+      const ta=document.createElement('textarea');
+      ta.value=el.innerText;
+      ta.oninput=()=>{el.textContent=ta.value;};
+      sec.appendChild(ta);
+    } else {
+      const inp=document.createElement('input');
+      inp.type='text'; inp.value=el.innerText;
+      inp.oninput=()=>{el.textContent=inp.value;};
+      sec.appendChild(inp);
+    }
+    container.appendChild(sec);
+  });
+}
+
+function setCSSVar(v,val){document.documentElement.style.setProperty(v,val);}
+
+function downloadSite(){
+  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='autoclean-abbeville.html'; a.click();
+}
+</script>
+</body>
+</html>
